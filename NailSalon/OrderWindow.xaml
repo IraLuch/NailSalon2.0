@@ -1,0 +1,45 @@
+﻿<Window x:Class="NailSalon.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+         xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:local="clr-namespace:NailSalon"
+        mc:Ignorable="d"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Style="{StaticResource MaterialDesignWindow}"
+        Title="Запись" Height="600" Width="1000" WindowStyle="ToolWindow">
+    <Grid Background="Gray">
+        <Border MinWidth="400" Margin="500 0 0 0" Background="LightGray" HorizontalAlignment="Center" Padding="30" MaxWidth="500" MaxHeight="410">
+            <StackPanel>
+                <TextBlock Text="Клиент:" FontSize="15" FontWeight="Bold" Margin="0 0 0 5"/>
+                <ComboBox x:Name="ComboBoxClient" Margin="0 0 0 10" Width="400" Height="50"/>
+
+                <TextBlock Text="Окошкo:" FontSize="15" FontWeight="Bold" Margin="0 0 0 5"/>
+                <ComboBox x:Name="ComboBoxRecord" Margin="0 0 0 10" Width="400" Height="50"/>
+
+
+                <TextBlock Text="Мастер:" FontSize="15" FontWeight="Bold" Margin="0 0 0 5"/>
+                <ComboBox x:Name="ComboBoxMaster" Margin="0 0 0 10"/>
+                <Grid Margin="95 10 95 10">
+                    <Button Click="Button_reg_Click" VerticalAlignment="Center">Записать</Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border MinWidth="300" MinHeight="100" Margin="50 0 500 20" Background="LightGray" VerticalAlignment="Bottom" Padding="30" MaxWidth="500" MaxHeight="200">
+            <StackPanel>
+                <CheckBox Name="CheckBoxHome" Margin="0 0 0 10" Content="Выезд на дом" FontSize="15" FontWeight="Bold"   Unchecked="CheckBoxHome_Unchecked"/>
+                <TextBlock Text="Адрес:" FontSize="15" FontWeight="Bold" Margin="0 0 0 0"/>
+                <TextBox x:Name="TextBoxAddress" materialDesign:HintAssist.Hint="Введите адрес" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                <Grid Margin="95 20 95 10">
+                    <Button Click="Button_home_Click" VerticalAlignment="Center">Готово</Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border MinWidth="400" MinHeight="300" Margin="50 20 500 50" Background="LightGray" VerticalAlignment="Top" Padding="0" MaxWidth="500" MaxHeight="300">
+            <Calendar x:Name="Calendar" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"  />
+        </Border>
+    </Grid>
+</Window>

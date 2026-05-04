@@ -1,0 +1,44 @@
+﻿<Window x:Class="NailSalon.MaterialsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NailSalon"
+        mc:Ignorable="d"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Style="{StaticResource MaterialDesignWindow}"
+        Title="Материалы" Height="600" Width="1000" WindowStyle="ToolWindow">
+    <Grid Background="Gray">
+        <Border MinWidth="400" Height="500" Margin="25 15 515 15" Background="LightGray" MaxWidth="500" VerticalAlignment="Top">
+                <StackPanel>
+                <TextBlock Text="Маркировка:" FontSize="25" Margin="20 10 20 5"/>
+                <TextBox x:Name="TextBoxMark" Height="40" Margin="20 0 20 10"/>
+                <TextBlock Text="Цена:" FontSize="25" Margin="20 0 20 5"/>
+                <TextBox x:Name="TextBoxPrice" Height="40" Margin="20 0 20 10"/>
+                <TextBlock Text="Годен до:" FontSize="25" Margin="20 0 20 5"/>
+                <DatePicker x:Name="TextBoxValidUntil" Height="40" Margin="20 0 20 10" SelectedDate="{x:Static sys:DateTime.Today}"
+            SelectedDateFormat="Short"/>
+                <TextBlock Text="Цена за использование:" FontSize="25" Margin="20 0 20 5"/>
+                <TextBox x:Name="TextBoxPricePerUse" Height="40" Margin="20 0 20 10"/>
+                <Grid Margin="20 60 20 10">
+                    <Button Click="Button_reg_Click" VerticalAlignment="Center" Height="50" FontSize="20">Принять материал</Button>
+                </Grid>
+            </StackPanel>
+            </Border>
+
+        <Border Background="LightGray" MinHeight="500" MinWidth="400" MaxWidth="500" Margin="515 15 25 15" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Материалы:" FontSize="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="25 10 20 0"/>
+                <TextBox materialDesign:HintAssist.Hint="поиск..." Style="{StaticResource MaterialDesignFloatingHintTextBox}" Name="TextBoxMaterialSearch" Margin="20 0 20 0" TextChanged="TextBoxMaterialSearch_TextChanged"/>
+                <ListView x:Name="ListViewMaterials" Margin="20 10 20 0"  MaxHeight="250" />
+                <Grid Margin="20 90 20 10">
+                    <Button Height="50" VerticalAlignment="Center" Click="Button_del_Click" FontSize="20">Списать материал</Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <Grid Margin="20 5 20 10">
+            <Button Click="Button_Well_Click" Height="50" VerticalAlignment="Bottom" FontSize="20">Готово</Button>
+        </Grid>
+    </Grid>
+</Window>
