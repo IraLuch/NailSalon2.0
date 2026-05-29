@@ -13,7 +13,6 @@ namespace NailSalon
     public partial class Timetable : Window
     {
         private readonly AppContext __appContext;
-        private ObservableCollection<Record> _records = new ObservableCollection<Record> ();
 
         public Timetable()
         {
@@ -21,7 +20,6 @@ namespace NailSalon
             __appContext = new AppContext();
 
             Loaded += async  (s, e) => await LoadData();
-            AllRecodrsListView.ItemsSource = _records;
             Closed += (s, e) =>
             {
                 var main = new Wellcome();
@@ -33,11 +31,8 @@ namespace NailSalon
         private async Task LoadData()
         {
             var rcds = await __appContext.Records.Where(r => r.DateTime >= DateTime.Today).ToListAsync();
-            foreach (var record in rcds)
-            {
-                _records.Add(record);
-            }
             FreeRecordsListView.ItemsSource = rcds.Where( r =>!r.IsBusy);
+            AllRecodrsListView.ItemsSource = rcds.Where(r => r.IsBusy);
 
            
         }
